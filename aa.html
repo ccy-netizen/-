@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>宁德核电项目后勤服务指引</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans SC',-apple-system,sans-serif;background:#f0f2f5;color:#1a2332;max-width:480px;margin:0 auto;overflow-x:hidden}
+
+/* 欢迎页 */
+.welcome{position:fixed;inset:0;background:linear-gradient(135deg,#0068B7,#E60012);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:40px;transition:opacity .6s}
+.welcome.hide{opacity:0;pointer-events:none}
+.welcome .icon{font-size:56px;margin-bottom:20px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.welcome h2{font-size:22px;font-weight:700;margin-bottom:6px}
+.welcome p{font-size:13px;opacity:.6;margin-bottom:30px;line-height:1.6}
+.welcome .btn{background:#e8a838;color:#fff;border:none;padding:14px 48px;border-radius:30px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:2px}
+.welcome .footer{position:absolute;bottom:36px;font-size:11px;opacity:.4}
+
+/* 头部 */
+.header{background:linear-gradient(135deg,#1a2332,#2a3a4e);color:#fff;padding:20px 20px 24px;position:relative}
+.header h1{font-size:20px;font-weight:700;line-height:1.4}
+.header .sub{font-size:12px;opacity:.6;margin-top:4px}
+
+/* 通知栏 */
+.notice{margin:16px;background:rgba(232,168,56,.12);border:1px solid rgba(232,168,56,.25);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:12px;color:#d49630;overflow:hidden}
+.notice .tag{background:#e8a838;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;white-space:nowrap}
+.notice .scroll{overflow:hidden;flex:1}
+.notice .scroll span{white-space:nowrap;display:inline-block;animation:scroll 12s linear infinite}
+@keyframes scroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+
+/* 快捷入口 */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);padding:16px 12px 8px}
+.grid .item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;cursor:pointer;border-radius:12px}
+.grid .item:active{background:rgba(0,0,0,.03)}
+.grid .ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff}
+.grid .lbl{font-size:12px;font-weight:500}
+.c1{background:linear-gradient(135deg,#667eea,#764ba2)}
+.c2{background:linear-gradient(135deg,#f093fb,#f5576c)}
+.c3{background:linear-gradient(135deg,#4facfe,#00f2fe)}
+.c4{background:linear-gradient(135deg,#43e97b,#38f9d7)}
+.c5{background:linear-gradient(135deg,#fa709a,#fee140)}
+.c6{background:linear-gradient(135deg,#a18cd1,#fbc2eb)}
+.c7{background:linear-gradient(135deg,#fccb90,#d57eeb)}
+.c8{background:linear-gradient(135deg,#e0c3fc,#8ec5fc)}
+
+/* Tab导航 */
+.tabs{position:sticky;top:0;z-index:100;background:#f0f2f5;padding:10px 16px 0;border-bottom:1px solid #e2e8f0}
+.tabs-inner{display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:8px 14px 10px;font-size:13px;font-weight:500;color:#6b7b8d;cursor:pointer;position:relative;white-space:nowrap}
+.tab.on{color:#1a2332;font-weight:700}
+.tab.on::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:20px;height:3px;background:#e8a838;border-radius:2px}
+
+/* 内容区 */
+.sec{display:none;padding:16px;animation:fadeIn .3s}
+.sec.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.sec-title{font-size:18px;font-weight:700;margin-bottom:4px}
+.sec-desc{font-size:13px;color:#6b7b8d;margin-bottom:16px}
+
+/* 卡片 */
+.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:12px;box-shadow:0 2px 16px rgba(26,35,50,.06)}
+.card-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.card-ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.ic-p{background:#faf5ff;color:#a855f7}
+.ic-b{background:#eff6ff;color:#3b82f6}
+.ic-g{background:#f0fdf4;color:#22c55e}
+.ic-o{background:#fff7ed;color:#f59e0b}
+.ic-r{background:#fef2f2;color:#ef4444}
+.ic-t{background:#f0fdfa;color:#14b8a6}
+.card-t{font-size:14px;font-weight:700}
+
+/* 信息行 */
+.row{display:flex;padding:9px 0;border-bottom:1px solid #e2e8f0;font-size:13px}
+.row:last-child{border-bottom:none}
+.row .k{color:#6b7b8d;width:72px;flex-shrink:0;font-weight:500}
+.row .v{flex:1}
+.row .v a{color:#d49630;text-decoration:none;font-weight:600}
+
+/* 拨号按钮 */
+.call{display:inline-flex;align-items:center;gap:6px;background:#22c55e;color:#fff;border:none;padding:8px 20px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;font-family:inherit}
+.call:active{transform:scale(.97)}
+
+/* 用餐时间表 */
+.ttbl{width:100%;border-collapse:collapse;font-size:13px}
+.ttbl th{background:#1a2332;color:#fff;padding:9px 10px;text-align:left;font-weight:500;font-size:12px}
+.ttbl th:first-child{border-radius:8px 0 0 0}
+.ttbl th:last-child{border-radius:0 8px 0 0}
+.ttbl td{padding:9px 10px;border-bottom:1px solid #e2e8f0}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
+.bb{background:#fef3c7;color:#92400e}
+.bl{background:#dcfce7;color:#166534}
+.bd{background:#dbeafe;color:#1e40af}
+.bn{background:#f3e8ff;color:#6b21a8}
+
+/* 设施网格 */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fcard{background:#fff;border-radius:14px;padding:14px;text-align:center;box-shadow:0 2px 16px rgba(26,35,50,.06)}
+.fcard .fi{font-size:26px;margin-bottom:6px}
+.fcard .fn{font-size:13px;font-weight:600;margin-bottom:4px}
+.fcard .ft{font-size:11px;color:#6b7b8d;line-height:1.4}
+
+/* 交通列表 */
+.tli{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #e2e8f0}
+.tli:last-child{border-bottom:none}
+.tli-ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.tli-n{font-size:13px;font-weight:600;margin-bottom:2px}
+.tli-d{font-size:12px;color:#6b7b8d;line-height:1.5}
+.tli-t{font-size:11px;font-weight:700;color:#d49630;white-space:nowrap}
+
+/* FAQ */
+.faq{background:#fff;border-radius:14px;margin-bottom:10px;box-shadow:0 2px 16px rgba(26,35,50,.06);overflow:hidden}
+.faq-q{padding:13px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:13px;font-weight:500;gap:8px}
+.faq-q:active{background:rgba(0,0,0,.02)}
+.faq-q .qi{color:#e8a838;font-weight:900;flex-shrink:0}
+.faq-q .arr{color:#99a8b7;font-size:11px;flex-shrink:0;transition:transform .3s}
+.faq.open .faq-q .arr{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s,padding .35s;padding:0 16px;font-size:12px;line-height:1.8;color:#6b7b8d}
+.faq.open .faq-a{max-height:500px;padding:0 16px 14px}
+
+/* 底部 */
+.footer{text-align:center;padding:24px 16px 32px;font-size:11px;color:#99a8b7;line-height:1.8}
+.footer .brand{font-size:14px;font-weight:700;color:#1a2332;margin-top:12px}
+
+/* 返回顶部 */
+.btt{position:fixed;bottom:20px;right:16px;width:42px;height:42px;background:#1a2332;color:#fff;border:none;border-radius:50%;font-size:16px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.2);z-index:50}
+.btt.show{display:flex}
+</style>
+</head>
+<body>
+
+<!-- 欢迎页 -->
+<div class="welcome" id="w">
+  <div class="icon">🔑</div>
+  <h2>福建宁德核电厂</h2>
+  <p>5、6号机组核岛安装工程项目<br>后勤服务指引手册</p>
+  <button class="btn" onclick="go()">进入</button>
+  <div class="footer">能华物业"金钥匙"党支部 · 能华物业工会<br>2026年6月</div>
+</div>
+
+<button class="btt" id="btt" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<div id="app" style="display:none">
+
+<!-- 头部 -->
+<div class="header">
+  <h1>宁德核电项目<br>后勤服务指引手册</h1>
+  <div class="sub">福建宁德核电厂5、6号机组核岛安装工程项目</div>
+</div>
+
+<!-- 通知 -->
+<div class="notice">
+  <span class="tag">通知</span>
+  <div class="scroll"><span>紧急问题请拨打后勤热线：13857521441（蔡小红）| 投诉建议：13616555015（唐鑫）</span></div>
+</div>
+
+<!-- 快捷入口 -->
+<div class="grid">
+  <div class="item" onclick="go(1)"><div class="ico c1">🛏️</div><span class="lbl">住宿</span></div>
+  <div class="item" onclick="go(2)"><div class="ico c2">🍜</div><span class="lbl">餐饮</span></div>
+  <div class="item" onclick="go(3)"><div class="ico c3">🔧</div><span class="lbl">报修</span></div>
+  <div class="item" onclick="go(4)"><div class="ico c4">🏀</div><span class="lbl">设施</span></div>
+  <div class="item" onclick="go(5)"><div class="ico c5">🚌</div><span class="lbl">交通</span></div>
+  <div class="item" onclick="go(5)"><div class="ico c6">🏪</div><span class="lbl">配套</span></div>
+  <div class="item" onclick="go(6)"><div class="ico c7">❓</div><span class="lbl">问答</span></div>
+  <div class="item" onclick="go(6)"><div class="ico c8">📞</div><span class="lbl">联系</span></div>
+</div>
+
+<!-- Tab -->
+<div class="tabs"><div class="tabs-inner">
+  <div class="tab on" data-i="0" onclick="go(0)">首页</div>
+  <div class="tab" data-i="1" onclick="go(1)">住宿</div>
+  <div class="tab" data-i="2" onclick="go(2)">餐饮</div>
+  <div class="tab" data-i="3" onclick="go(3)">报修</div>
+  <div class="tab" data-i="4" onclick="go(4)">设施</div>
+  <div class="tab" data-i="5" onclick="go(5)">交通</div>
+  <div class="tab" data-i="6" onclick="go(6)">问答</div>
+</div></div>
+
+<!-- 首页 -->
+<div class="sec on" id="s0">
+  <div class="sec-title">📖 前言</div>
+  <div class="sec-desc">亲爱的新同事：</div>
+  <div class="card">
+    <p style="font-size:13px;line-height:2;color:#6b7b8d">
+      欢迎加入浙江火电大家庭！<br><br>
+   作为项目后勤服务保障单位，能华物业为你整理了这份生活指引，涵盖住宿、就餐、生活设施、周边出行等方面的实用信息，希望能帮助你尽快适应项目生活，安心投入工作。<br><br>
+      你在项目上遇到的各类后勤生活问题，都可以随时联系我们。愿你在项目上的每一天，都能感受到家一般的温暖。
+    </p>
+  </div>
+  <div class="card">
+    <div class="card-h"><div class="card-ic ic-b">📞</div><div class="card-t">紧急联系方式</div></div>
+    <div class="row"><div class="k">后勤热线</div><div class="v"><a href="tel:13857521441">13857521441（蔡小红）</a></div></div>
+    <div class="row"><div class="k">投诉建议</div><div class="v"><a href="tel:13616555015">13616555015（唐鑫）</a></div></div>
+    <div class="row"><div class="k">投诉邮箱</div><div class="v">13593688@qq.com</div></div>
+  </div>
+</div>
+
+<!-- 住宿 -->
+<div class="sec" id="s1">
+  <div class="sec-title">🛏️ 住宿安排</div>
+  <div class="sec-desc">入住相关信息</div>
+  <div class="card">
+    <div class="card-h"><div class="card-ic ic-p">🏠</div><div class="card-t">宿舍信息</div></div>
+    <div class="row"><div class="k">宿舍楼位置</div><div class="v">福建省宁德市太姥山镇金澜东路1号</div></div>
+    <div class="row"><div class="k">办理地点</div><div class="v">浙江火电公寓12号楼105室</div></div>
+    <div class="row"><div class="k">办理时间</div><div class="v">8:00-12:00 / 14:00-18:00</div></div>
+    <div class="row"><div class="k">联系人</div><div class="v"><a href="tel:18868171603">楼奇超 18868171603</a></div></div>
+  </div>
+  <div class="card">
+    <div class="card-h"><div class="card-ic ic-o">📋</div><div class="card-t">入住须知</div></div>
+    <p style="font-size:13px;line-height:2;color:#6b7b8d">
+      1. 宿舍已配备基本家具（床、桌、椅、衣柜），被褥等个人生活用品需自行备好或统一安排购买。<br>
+      2. 注意用电安全，宿舍内禁止使用大功率电器。<br>
+      3. 保持宿舍整洁卫生，定期打扫卫生。
+    </p>
+  </div>
+  <div class="card">
+    <div class="card-h"><div class="card-ic ic-g">✅</div><div class="card-t">入住办理流程</div></div>
+    <p style="font-size:13px;line-height:2;color:#6b7b8d">人力资源部（住宿申请表）→ 工区分配房间/床位 → 物业登记 → 领取钥匙 → 入住</p>
+  </div>
+</div>
+
+<!-- 餐饮 -->
+<div class="sec" id="s2">
+  <div class="sec-title">🍜 餐饮服务</div>
+  <div class="sec-desc">食堂饭卡办理与用餐时间</div>
+  <div class="card">
+    <div class="card-h"><div class="card-ic ic-r">💳</div><div class="card-t">食堂饭卡办理</div></div>
+    <div class="row"><div class="k">办卡地点</div><div class="v">浙江火电公寓12号楼105室</div></div>
+    <div class="row"><div class="k">办卡时间</div><div class="v">8:00-12:00 / 14:00-18:00</div></div>
+    <div class="row"><div class="k">充值方式</div><div class="v">支付宝扫码或现金充值</div></div>
+    <div class="row"><div class="k">联系人</div><div class="v"><a href="tel:18868171603">楼奇超 18868171603</a></div></div>
+    <div class="row"><div class="k">注意事项</div><div class="v">请携带个人身份证</div></div>
+  </div>
+  <div class="card">
+    <div class="card-h"><div class="card-ic ic-g">✅</div><div class="card-t">办卡流程</div></div>
+    <p style="font-size:13px;line-height:2;color:#6b7b8d">携带个人身份证 → 12号楼105室办理饭卡 → 充值 → 使用</p>
+  </div>
+  <div class="card">
+    <div class="card-h"><div class="card-ic ic-o">🕐</div><div class="card-t">用餐时间</div></div>
+    <table class="ttbl">
+      <tr><th>餐次</th><th>时间</th><th>地点</th></tr>
+      <tr><td><span class="badge bb">早餐</span></td><td>6:00-8:00</td><td>生活区食堂</td></tr>
+      <tr><td><span class="badge bl">午餐</span></td><td>11:00-12:30</td><td>生活区食堂</td></tr>
+      <tr><td><span class="badge bd">晚餐</span></td><td>17:00-19:30</td><td>生活区食堂/小餐厅</td></tr>
+      <tr><td><span class="badge bn">夜宵</span></td><td>—</td><td>目前未设有值夜宵</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- 报修 -->
+<div class="sec" id="s3">
+  <div class="sec-title">🔧 维修报修</div>
+  <div class="sec-desc">发现故障请按流程报修</div>
+  <div class="card">
+    <div class="card-h"><div class="card-ic ic-b">📋</div><div class="card-t">报修流程</div></div>
+    <p style="font-size:13px;line-height:2;font-weight:500">发现故障 → 联系维修师傅 → 登记信息（位置+故障描述）→ 等待修复 → 确认修复</p>
+    <p style="font-size:12px;color:#6b7b8d;margin-top:6px">维修范围：办公区、生活区宿舍（包括租用民房）、招待所及后勤附属设备、公共设施等。</p>
+  </div>
+  <div class="card">
+    <div class="card-h"><div class="card-ic ic-t">👷</div><div class="card-t">维修师傅</div></div>
+    <div class="row"><div class="k">何光德</div><div class="v"><a href="tel:15159385085">15159385085</a><br><span style="font-size:11px;color:#99a8b7">主要负责生活区宿舍维修，生活区公共设施也可联系。</span></div></div>
+    <div class="row"><div class="k">张震</div><div class="v"><a href="tel:18958299136">18958299136</a><br><span style="font-size:11px;color:#99a8b7">主要负责生活区宿舍维修，办公区紧急事务也可联系。</span></div></div>
+  </div>
+  <div class="card" style="text-align:center">
+    <p style="font-size:13px;color:#6b7b8d;margin-bottom:12px">遇到问题？立即拨打服务热线</p>
+    <a href="tel:13857521441" class="call">📞 拨打后勤热线</a>
+  </div>
+</div>
+
+<!-- 设施 -->
+<div class="sec" id="s4">
+  <div class="sec-title">🏀 生活区设施</div>
+  <div class="sec-desc">运动与休闲设施开放时间</div>
+  <div class="fgrid">
+    <div class="fcard"><div class="fi">📖</div><div class="fn">医务室</div><div class="ft">8:00-17:00<br>办公楼</div></div>
+    <div class="fcard"><div class="fi">🏀</div><div class="fn">篮球场</div><div class="ft">17:00-21:00<br>生活区球场</div></div>
+    <div class="fcard"><div class="fi">🏸</div><div class="fn">羽毛球场</div><div class="ft">19:00-21:00<br>职工之家</div></div>
+    <div class="fcard"><div class="fi">💪</div><div class="fn">健身房</div><div class="ft">19:00-21:00<br>职工之家</div></div>
+    <div class="fcard"><div class="fi">🏓</div><div class="fn">乒乓球室</div><div class="ft">19:00-21:00<br>职工之家</div></div>
+    <div class="fcard"><div class="fi">🎱</div><div class="fn">台球室</div><div class="ft">19:00-21:00<br>职工之家</div></div>
+  </div>
+</div>
+
+<!-- 交通 -->
+<div class="sec" id="s5">
+
+  <div class="sec-title">🚌 公共交通出行</div>
+  <div class="sec-desc">各类交通方式参考</div>
+  <div class="card">
+    <table class="ttbl" style="font-size:12px">
+      <tr>
+        <th style="width:80px">交通方式</th>
+        <th>地址</th>
+        <th style="width:130px">建议出行方式</th>
+      </tr>
+      <tr>
+        <td><span class="badge bb">🚌 公交车站</span></td>
+        <td>每天广场站（距离生活区约500米）</td>
+        <td>步行，约5分钟</td>
+      </tr>
+      <tr>
+        <td><span class="badge bl">🚗 共享乘车</span></td>
+        <td>生活区公交站旁</td>
+        <td>步行，约5分钟</td>
+      </tr>
+      <tr>
+        <td><span class="badge bd">🚌 汽车站</span></td>
+        <td>太姥山汽车站（距离生活区6公里）</td>
+        <td>公交：太姥山门线路/太姥山线（太姥山汽车站方向）→太姥山汽车站</td>
+      </tr>
+      <tr>
+        <td><span class="badge bn">🚄 火车站<br>（太姥山站）</span></td>
+        <td>距离生活区约15公里</td>
+        <td>公交：太姥山门线路（太姥山汽车站方向）→闽侯环线（闽侯高铁站太姥山汽车站方向至62路）→太姥山汽车站</td>
+      </tr>
+      <tr>
+        <td><span class="badge" style="background:#fee2e2;color:#991b1b">✈️ 机场</span></td>
+        <td>温州龙湾国际机场（距离生活区130公里）</td>
+        <td>公交转乘或动车（从车站乘坐线上）</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="sec-title" style="margin-top:20px">🏪 周边生活配套</div>
+  <div class="sec-desc" style="margin-bottom:8px">安全提醒：外出请遵守交通规则，严禁酒后驾驶各类机动车辆。</div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table class="ttbl" style="font-size:12px">
+      <tr>
+        <th style="width:55px">类别</th>
+        <th style="width:120px">名称</th>
+        <th>地址/位置</th>
+        <th style="width:180px">建议出行方式</th>
+      </tr>
+      <tr>
+        <td>快递/快件</td>
+        <td>核邮驿站</td>
+        <td>生活区门口</td>
+        <td>步行</td>
+      </tr>
+      <tr>
+        <td>超市</td>
+        <td>核能超市</td>
+        <td>生活区门口</td>
+        <td>步行</td>
+      </tr>
+      <tr>
+        <td>药房</td>
+        <td>便民药房</td>
+        <td>海天广场</td>
+        <td>步行</td>
+      </tr>
+      <tr>
+        <td>理发</td>
+        <td>剪约理发店</td>
+        <td>海天广场</td>
+        <td>步行</td>
+      </tr>
+      <tr>
+        <td>宾馆</td>
+        <td>福鼎市太姥山镇振兴大酒店</td>
+        <td>闽浙省交界处小路和村（后路）1号</td>
+        <td>打车（10元左右）或乘太姥山门线路/太姥山线（太姥山汽车站方向）→太姥山汽车站</td>
+      </tr>
+      <tr>
+        <td>医院</td>
+        <td>福鼎市第二人民医院新院区</td>
+        <td>太姥山镇康明路53号（八都医院旁）</td>
+        <td>打车（10元左右）或乘太姥山门线路/太姥山线（太姥山汽车站方向），步行300米即有公交站</td>
+      </tr>
+      <tr>
+        <td>银行</td>
+        <td>建设银行、工商银行、农业银行</td>
+        <td>太姥山镇</td>
+        <td>打车（10元左右）或乘太姥山门线路/太姥山线（太姥山汽车站方向），步行300米即有浦发银行</td>
+      </tr>
+      <tr>
+        <td>通讯营业厅</td>
+        <td>移动营业厅、电信营业厅</td>
+        <td>太姥山镇</td>
+        <td>打车（10元左右）或乘太姥山门线路/太姥山线（太姥山汽车站方向），步行300米即有通讯营业厅</td>
+      </tr>
+    </table>
+  </div>
+  <p style="font-size:11px;color:#99a8b7;margin-top:10px;padding:0 4px">* 如需更多周边生活信息，可致电能华物业项目服务中心咨询。</p>
+
+</div>
+
+<!-- 问答 -->
+<div class="sec" id="s6">
+  <div class="sec-title">❓ 常见问题解答</div>
+  <div class="sec-desc">点击问题查看答案</div>
+
+  <div class="faq" onclick="this.classList.toggle('open')">
+    <div class="faq-q"><span><span class="qi">Q</span>&nbsp;宿舍的床尺寸是多少？被子、床单这类个人用品，是自己带更方便，还是到项目后再买？</span><span class="arr">▼</span></div>
+    <div class="faq-a">宿舍的床为标准单人床，床板尺寸通常为90cm宽×190cm长。被褥、床单、洗漱用品等个人生活用品需要自备。我们建议：大件如棉被等，如果行李空间有限，可以邮寄到项目（使用手册中的快递地址）。小件如脸盆、衣架、洗漱用品等，可以直接在生活区门口的“核邮超市”或镇上的超市购买。</div>
+  </div>
+  <div class="faq" onclick="this.classList.toggle('open')">
+    <div class="faq-q"><span><span class="qi">Q</span>&nbsp;食堂饭菜不合口味，有意见怎么提？如果对菜品有忌口或者少数民族饮食习惯，能照顾吗？</span><span class="arr">▼</span></div>
+    <div class="faq-a">项目食堂设有意见簿或线上反馈渠道，你也可直接向食堂管理人员或能华物业服务中心反映。我们会定期收集意见。同时，我们会尽量照顾有特殊饮食需求的员工，尽力协调安排，调整菜单。</div>
+  </div>
+  <div class="faq" onclick="this.classList.toggle('open')">
+    <div class="faq-q"><span><span class="qi">Q</span>&nbsp;宿舍有宽带吗？用电有限制吗？</span><span class="arr">▼</span></div>
+    <div class="faq-a">每间宿舍都已安装宽带。宿舍内禁止使用大功率电器（如电炉、电热毯、大功率吹风机等），以确保用电安全。日常手机充电、电脑使用等不受限制。</div>
+  </div>
+  <div class="faq" onclick="this.classList.toggle('open')">
+    <div class="faq-q"><span><span class="qi">Q</span>&nbsp;周末休息想出去玩，附近有什么地方可以逛？</span><span class="arr">▼</span></div>
+    <div class="faq-a">项目位于福鼎市太姥山镇，距国家5A级旅游景区太姥山（南门旅游集散服务中心）5公里。周末闲暇时，可选择打车（15元左右）或乘坐海天广场秦屿硖门线（太姥山汽车站方向）至八都桥头站，再步行300m至太姥山旅游集散服务中心。景区门票+往返景交车成人套票价格138元。日常购物、餐饮可前往海天广场区域，步行约3—5分钟。</div>
+  </div>
+  <div class="faq" onclick="this.classList.toggle('open')">
+    <div class="faq-q"><span><span class="qi">Q</span>&nbsp;如对目前宿舍有意见，可以申请换房吗？</span><span class="arr">▼</span></div>
+    <div class="faq-a">你可以先尝试与室友进行友好沟通，很多时候小误会说开就好了。如果确实存在无法调和的矛盾（如生活习惯严重影响休息等），可以向你的工区领导提出调换申请。我们会先了解情况，本着解决问题的原则，在有条件的情况下为你协调。</div>
+  </div>
+
+  <div style="margin-top:16px;padding:16px;background:#fff;border-radius:14px;box-shadow:0 2px 16px rgba(26,35,50,.06);text-align:center">
+    <p style="font-size:13px;color:#6b7b8d;margin-bottom:10px">如果遇到其他问题或意见，还可以通过以下渠道进行咨询或反馈：</p>
+    <div style="margin-bottom:8px"><a href="tel:13857521441" class="call">📞 后勤热线 13857521441</a></div>
+    <div><a href="tel:13616555015" class="call" style="background:#6366f1">📞 投诉建议 13616555015</a></div>
+  </div>
+</div>
+
+<!-- 底部 -->
+<div class="footer">
+  <p>这本手册所涵盖的，是你在项目上日常生活中需要的基本信息。</p>
+  <p>希望能成为你项目生活的随心助手，助你轻松开启新阶段的工作与生活。</p>
+  <p style="margin-top:10px;color:#d49630;font-weight:600">祝您在这里工作顺利，生活舒心！</p>
+  <div style="margin-top:14px;padding-top:14px;border-top:1px solid #e2e8f0">
+    <p class="brand">🔑 能华物业项目服务中心</p>
+    <p>联系人：蔡小红 <a href="tel:13857521441" style="color:#d49630">13857521441</a></p>
+    <p>地址：浙江火电公寓12号楼105室</p>
+  </div>
+  <p style="margin-top:14px">能华物业"金钥匙"党支部 · 能华物业工会<br>2026年6月</p>
+</div>
+
+</div>
+
+<script>
+function go(i){
+  if(i===undefined){
+    document.getElementById('w').classList.add('hide');
+    document.getElementById('app').style.display='block';
+    setTimeout(()=>document.getElementById('w').remove(),600);
+    return;
+  }
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelector('.tab[data-i="'+i+'"]').classList.add('on');
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.getElementById('s'+i).classList.add('on');
+  scrollTo({top:0,behavior:'smooth'});
+}
+addEventListener('scroll',()=>{
+  document.getElementById('btt').classList.toggle('show',scrollY>400);
+});
+</script>
+</body>
+</html>
